@@ -8,7 +8,7 @@ import { sendTicketNotification } from "@/src/mailer";
 const MAX_TITLE_LENGTH = 250;
 
 export async function POST(request: Request) {
-  const accessToken = cookies().get(FORM_ACCESS_COOKIE)?.value;
+  const accessToken = (await cookies()).get(FORM_ACCESS_COOKIE)?.value;
   if (!hasFormAccess(accessToken)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }

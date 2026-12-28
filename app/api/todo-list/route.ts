@@ -8,7 +8,7 @@ import { getKanbanTasks } from "@/src/vikunjaClient";
 export const dynamic = "force-dynamic";
 
 export async function GET() {
-  const accessToken = cookies().get(FORM_ACCESS_COOKIE)?.value;
+  const accessToken = (await cookies()).get(FORM_ACCESS_COOKIE)?.value;
   if (!hasFormAccess(accessToken)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
